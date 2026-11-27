@@ -1,0 +1,43 @@
+{
+  "name": "pcc-pilot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "PC Kontrol Merkezi — tek PC pilotu için yerel yönetim paneli ve salt-okunur Windows ajanı",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "api": "tsx watch server/index.ts",
+    "dev:all": "concurrently -k -n API,WEB -c blue,green \"pnpm api\" \"pnpm dev\"",
+    "build": "tsc -b && vite build",
+    "start": "cross-env PCC_SERVE_STATIC=true tsx server/index.ts",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "oxlint",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "cross-env": "^10.1.0",
+    "oxlint": "^1.95.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
